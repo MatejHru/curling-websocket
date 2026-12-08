@@ -1,0 +1,7 @@
+name: review-curling
+
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${CURLING_PORT:-8101}:3000"
