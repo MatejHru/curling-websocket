@@ -2,6 +2,10 @@
 
 A real-time browser curling game for two players, built with Node.js, WebSockets and Matter.js. Each side throws four stones on a shared rink. The closest stone to the centre wins, and equal distances result in a draw.
 
+## Gameplay
+
+![A two-player curling match with the rink, remaining stones and chat visible](docs/screenshots/match.jpg)
+
 ## Run locally
 
 ```sh
