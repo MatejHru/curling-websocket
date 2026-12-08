@@ -1,0 +1,471 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #0e1622;
+    color: #dbe3ee;
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.screen {
+    position: absolute;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.card,
+.overlay-content {
+    width: min(92vw, 460px);
+    border-radius: 18px;
+    border: 1px solid #2a3d56;
+    background: linear-gradient(160deg, #122030, #0f1b2a);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    padding: 30px;
+    text-align: center;
+}
+
+.logo {
+    font-size: 60px;
+    margin-bottom: 10px;
+}
+
+.card h1 {
+    font-size: 28px;
+    color: #8ec8ff;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #90a8c0;
+    margin-bottom: 18px;
+}
+
+input[type="text"] {
+    width: 100%;
+    border: 1px solid #2f4561;
+    border-radius: 10px;
+    background: #0a1522;
+    color: #dbe3ee;
+    font-size: 15px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    outline: none;
+}
+
+input[type="text"]:focus {
+    border-color: #6ab4ff;
+}
+
+input[type="text"]::placeholder {
+    color: #6d7f94;
+}
+
+.btn {
+    width: 100%;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+
+.btn:last-child {
+    margin-bottom: 0;
+}
+
+.btn-primary {
+    background: linear-gradient(160deg, #1e78d6, #3e99f5);
+    color: #fff;
+}
+
+.btn-secondary {
+    background: linear-gradient(160deg, #41586e, #60788d);
+    color: #fff;
+}
+
+.btn-danger {
+    background: linear-gradient(160deg, #be2f2f, #e04b4b);
+    color: #fff;
+}
+
+.spinner {
+    width: 46px;
+    height: 46px;
+    border: 4px solid #29425b;
+    border-top-color: #6ab4ff;
+    border-radius: 999px;
+    margin: 22px auto;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#screen-game {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: stretch;
+    background: linear-gradient(180deg, #08111a, #101d2b);
+}
+
+#game-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #213446;
+    background: rgba(6, 12, 20, 0.9);
+    z-index: 10;
+}
+
+#hud-left,
+#hud-center,
+#hud-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hud-item {
+    font-size: 14px;
+    color: #d2deeb;
+}
+
+.btn-hud {
+    border: 1px solid #3b5269;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #dbe3ee;
+    font-size: 16px;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+#stones-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 12px;
+    border-bottom: 1px solid #1b2b3a;
+    background: rgba(9, 17, 27, 0.82);
+}
+
+.stones-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex: 1;
+}
+
+.stones-row:last-child {
+    justify-content: flex-end;
+}
+
+.stone-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.stone-dot.p1 {
+    background: radial-gradient(circle at 30% 30%, #ff756e, #d23333, #900d0d);
+}
+
+.stone-dot.p2 {
+    background: radial-gradient(circle at 30% 30%, #72b2ff, #2578d7, #0c4586);
+}
+
+.stone-dot.used {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: scale(0.72);
+    box-shadow: none;
+}
+
+.stone-dot.active-turn {
+    box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.35), 0 0 10px rgba(255, 212, 74, 0.8);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}
+
+#game-container {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
+    background: radial-gradient(circle at center, rgba(78, 161, 231, 0.12), transparent 56%);
+}
+
+#game-canvas {
+    touch-action: none;
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 4px;
+    background: #dceaf2;
+    box-shadow: 0 0 26px rgba(103, 183, 255, 0.17);
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(3px);
+    z-index: 100;
+}
+
+.overlay.active {
+    display: flex;
+}
+
+.overlay-content h2 {
+    color: #8ec8ff;
+    margin-bottom: 12px;
+}
+
+.overlay-content p {
+    color: #b5c5d7;
+    margin-bottom: 14px;
+    line-height: 1.5;
+}
+
+.overlay-buttons,
+#gameover-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.overlay-buttons .btn,
+#gameover-buttons .btn {
+    margin-bottom: 0;
+    flex: 1;
+}
+
+.rules-content {
+    width: min(94vw, 560px);
+    max-height: 82vh;
+    overflow-y: auto;
+}
+
+.rules-text {
+    text-align: left;
+    margin-bottom: 16px;
+}
+
+.rules-text h3 {
+    color: #8ec8ff;
+    margin: 14px 0 6px;
+    font-size: 16px;
+}
+
+.rules-text p,
+.rules-text li {
+    color: #b5c5d7;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.rules-text ul {
+    padding-left: 18px;
+}
+
+.player1-color {
+    color: #ff6b6b;
+}
+
+.player2-color {
+    color: #67a8ff;
+}
+
+#game-chat {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+#chat-toggle {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #1f7fdf;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
+    user-select: none;
+}
+
+#chat-toggle.has-new {
+    animation: chatpulse 0.6s ease-in-out 3;
+}
+
+@keyframes chatpulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+#chat-panel {
+    width: 280px;
+    max-height: 320px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+    border: 1px solid #2a3d56;
+    background: rgba(9, 15, 24, 0.94);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#chat-panel.chat-hidden {
+    display: none;
+}
+
+#chat-messages {
+    flex: 1;
+    min-height: 120px;
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.chat-msg {
+    margin-bottom: 6px;
+    word-break: break-word;
+}
+
+.chat-name {
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.chat-name.p1 {
+    color: #ff6b6b;
+}
+
+.chat-name.p2 {
+    color: #67a8ff;
+}
+
+.chat-text {
+    color: #dbe3ee;
+}
+
+.chat-system {
+    margin-bottom: 6px;
+    color: #7990a6;
+    font-style: italic;
+    font-size: 12px;
+}
+
+#chat-input-row {
+    display: flex;
+    gap: 6px;
+    padding: 6px;
+    border-top: 1px solid #2a3d56;
+}
+
+#chat-input {
+    margin: 0;
+    flex: 1;
+    font-size: 13px;
+    padding: 8px 10px;
+}
+
+#chat-send {
+    padding: 6px 12px;
+}
+
+@media (max-width: 700px) {
+    .card,
+    .overlay-content {
+        padding: 22px;
+    }
+
+    .card h1 {
+        font-size: 22px;
+    }
+
+    .logo {
+        font-size: 48px;
+    }
+
+    #game-hud {
+        padding: 6px 8px;
+        flex-wrap: wrap;
+        row-gap: 6px;
+    }
+
+    .hud-item {
+        font-size: 12px;
+    }
+
+    .btn-hud {
+        font-size: 14px;
+        padding: 4px 8px;
+    }
+
+    #chat-panel {
+        width: min(86vw, 280px);
+    }
+}
+
+@media (max-height: 540px) {
+    .card,
+    .overlay-content {
+        padding: 16px;
+    }
+
+    .logo {
+        font-size: 40px;
+    }
+
+    .card h1 {
+        font-size: 20px;
+    }
+}

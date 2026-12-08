@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🥌 Curling Online</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+    <div id="screen-login" class="screen active">
+        <div class="card">
+            <div class="logo">🥌</div>
+            <h1>Curling Online</h1>
+            <p class="subtitle">Hra pre dvoch hráčov v reálnom čase</p>
+            <input id="nickname-input" type="text" placeholder="Zadaj prezývku..." maxlength="20" autocomplete="off">
+            <button id="btn-login" class="btn btn-primary">Pripojiť sa</button>
+        </div>
+    </div>
+
+    <div id="screen-menu" class="screen">
+        <div class="card">
+            <div class="logo">🥌</div>
+            <h1>Curling Online</h1>
+            <p class="subtitle">Vitaj, <span id="player-name"></span>!</p>
+            <button id="btn-play" class="btn btn-primary">🎮 Hrať</button>
+            <button id="btn-rules" class="btn btn-secondary">📖 Pravidlá</button>
+            <button id="btn-disconnect" class="btn btn-danger">🚪 Odpojiť sa</button>
+        </div>
+    </div>
+
+    <div id="screen-lobby" class="screen">
+        <div class="card">
+            <div class="logo">🥌</div>
+            <h1>Čakáme na protihráča...</h1>
+            <div class="spinner"></div>
+            <button id="btn-cancel-find" class="btn btn-secondary">Zrušiť</button>
+        </div>
+    </div>
+
+    <div id="screen-game" class="screen">
+        <div id="game-hud">
+            <div id="hud-left">
+                <span id="hud-turn" class="hud-item"></span>
+            </div>
+            <div id="hud-center">
+                <span id="hud-status" class="hud-item"></span>
+            </div>
+            <div id="hud-right">
+                <button id="btn-pause" class="btn-hud" title="Pauza">⏸</button>
+                <button id="btn-restart-game" class="btn-hud" title="Reštart">🔄</button>
+                <button id="btn-leave" class="btn-hud" title="Opustiť">✖</button>
+            </div>
+        </div>
+        <div id="stones-hud">
+            <div class="stones-row" id="stones-p1"></div>
+            <div class="stones-row" id="stones-p2"></div>
+        </div>
+        <div id="game-container">
+            <canvas id="game-canvas"></canvas>
+        </div>
+        <div id="game-chat">
+            <div id="chat-toggle" title="Chat">💬</div>
+            <div id="chat-panel" class="chat-hidden">
+                <div id="chat-messages"></div>
+                <div id="chat-input-row">
+                    <input id="chat-input" type="text" placeholder="Napíš správu..." maxlength="200" autocomplete="off">
+                    <button id="chat-send" class="btn-hud">➤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="overlay-rules" class="overlay">
+        <div class="overlay-content rules-content">
+            <h2>Pravidlá hry</h2>
+            <div class="rules-text">
+                <h3>Cieľ hry</h3>
+                <p>Vyhráva hráč, ktorého kameň sa po odohraní všetkých kameňov nachádza najbližšie k stredu cieľa (terča).</p>
+                <h3>Ovládanie</h3>
+                <p>Klikni na svoj kameň a ťahaj myšou <strong>smerom od cieľa</strong> (ako prak). Zelená šípka ukazuje smer výstrelu. Čím ďalej potiahneš, tým väčšia bude sila.</p>
+                <h3>Priebeh hry</h3>
+                <ul>
+                    <li>Hráči sa striedajú v hádzaní kameňov.</li>
+                    <li>Ďalší hráč môže hádzať až vtedy, keď sa všetky kamene na ploche úplne zastavia.</li>
+                    <li>Kamene sa odrážajú od okrajov hracej plochy a od seba navzájom.</li>
+                    <li>Kamene spomaľujú trením a úplne zastanú.</li>
+                </ul>
+                <h3>Pauza a reštart</h3>
+                <p>Aktuálny hráč môže hru kedykoľvek pozastaviť. Reštart vyžaduje súhlas oboch hráčov.</p>
+            </div>
+            <button id="btn-close-rules" class="btn btn-primary">Zavrieť</button>
+        </div>
+    </div>
+
+    <div id="overlay-pause" class="overlay">
+        <div class="overlay-content">
+            <h2>⏸ Hra pozastavená</h2>
+            <p id="pause-info"></p>
+            <button id="btn-unpause" class="btn btn-primary">▶ Pokračovať</button>
+        </div>
+    </div>
+
+    <div id="overlay-gameover" class="overlay">
+        <div class="overlay-content">
+            <h2 id="gameover-title">🏆 Koniec hry</h2>
+            <p id="gameover-info"></p>
+            <div id="gameover-buttons">
+                <button id="btn-new-game" class="btn btn-primary">🔄 Nová hra</button>
+                <button id="btn-back-menu" class="btn btn-secondary">🏠 Späť do menu</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="overlay-restart" class="overlay">
+        <div class="overlay-content">
+            <h2>🔄 Žiadosť o reštart</h2>
+            <p id="restart-info"></p>
+            <div class="overlay-buttons">
+                <button id="btn-accept-restart" class="btn btn-primary">✅ Súhlasiť</button>
+                <button id="btn-decline-restart" class="btn btn-danger">❌ Odmietnuť</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="overlay-disconnect" class="overlay">
+        <div class="overlay-content">
+            <h2>❌ Protihráč sa odpojil</h2>
+            <p>Hra bola ukončená.</p>
+            <button id="btn-back-menu-dc" class="btn btn-primary">🏠 Späť do menu</button>
+        </div>
+    </div>
+
+    <div id="overlay-restart-wait" class="overlay">
+        <div class="overlay-content">
+            <h2>🔄 Čakáme na odpoveď</h2>
+            <p>Žiadosť o reštart bola odoslaná protihráčovi...</p>
+            <div class="spinner"></div>
+        </div>
+    </div>
+</div>
+
+<script src="/assets/matter.min.js"></script>
+<script src="js/network.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

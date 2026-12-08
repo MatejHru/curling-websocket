@@ -1,0 +1,13 @@
+{
+  "name": "curling-ws-server",
+  "version": "1.0.0",
+  "description": "WebSocket server pre online curling hru",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "matter-js": "0.20.0",
+    "ws": "^8.23.1"
+  }
+}

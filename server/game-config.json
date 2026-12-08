@@ -1,0 +1,14 @@
+{
+  "stonesPerPlayer": 4,
+  "target": { "x": 300, "y": 220, "radius": 100 },
+  "field": { "width": 600, "height": 1500 },
+  "stoneRadius": 22,
+  "frictionAir": 0.0035,
+  "restitution": 0.56,
+  "wallRestitution": 0.3,
+  "maxForce": 0.02,
+  "startPosition": { "x": 300, "y": 1200 },
+  "maxDragDistance": 260,
+  "maxLaunchSpeed": 6,
+  "stopThreshold": 0.08
+}
